@@ -3,6 +3,7 @@ import '../../global.css';
 import { ClerkProvider, useAuth } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { PortalHost } from '@rn-primitives/portal';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack, ThemeProvider } from 'expo-router';
 
 import { NAV_THEME } from '@/constants/theme';
@@ -13,7 +14,9 @@ if (!publishableKey) {
   throw new Error('Add your Clerk Publishable Key to the .env.local file');
 }
 
-function Screens() {
+const queryClient = new QueryClient();
+
+const Screens = () => {
   const { isLoaded, isSignedIn } = useAuth();
   if (!isLoaded) return null;
 
@@ -35,19 +38,23 @@ function Screens() {
       </Stack.Protected>
     </Stack>
   );
-}
+};
 
-export default function RootLayout() {
+const RootLayout = () => {
   const colorScheme = useColorScheme();
 
   return (
     <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-      <ThemeProvider
-        value={NAV_THEME[colorScheme === 'dark' ? 'dark' : 'light']}
-      >
-        <Screens />
-        <PortalHost />
-      </ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider
+          value={NAV_THEME[colorScheme === 'dark' ? 'dark' : 'light']}
+        >
+          <Screens />
+          <PortalHost />
+        </ThemeProvider>
+      </QueryClientProvider>
     </ClerkProvider>
   );
-}
+};
+
+export default RootLayout;

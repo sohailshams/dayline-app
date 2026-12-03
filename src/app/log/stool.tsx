@@ -2,10 +2,12 @@ import { View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 
-export default function StoolLogScreen() {
+const StoolLogScreen = () => {
   return (
     <View className="flex-1 items-center justify-center bg-background">
       <Text>Coming soon</Text>
     </View>
   );
-}
+};
+
+export default StoolLogScreen;

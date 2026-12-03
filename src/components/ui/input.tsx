@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Platform, TextInput } from 'react-native';
 
-function Input({ className, ...props }: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) {
+const Input = ({ className, ...props }: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) => {
   return (
     <TextInput
       className={cn(
@@ -24,6 +24,6 @@ function Input({ className, ...props }: React.ComponentProps<typeof TextInput> &
       {...props}
     />
   );
-}
+};
 
 export { Input };

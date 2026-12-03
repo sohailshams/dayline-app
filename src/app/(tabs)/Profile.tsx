@@ -5,18 +5,18 @@ import { View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 
-export default function ProfileScreen() {
+const ProfileScreen = () => {
   const { signOut } = useAuth();
   const [error, setError] = useState('');
 
-  async function logOut() {
+  const logOut = async () => {
     setError('');
     try {
       await signOut();
     } catch {
       setError('Could not log out. Please try again.');
     }
-  }
+  };
 
   return (
     <View className="flex-1 justify-center gap-4 bg-background p-6">
@@ -26,4 +26,6 @@ export default function ProfileScreen() {
       {error ? <Text className="text-destructive">{error}</Text> : null}
     </View>
   );
-}
+};
+
+export default ProfileScreen;

@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 
-export default function AddScreen() {
+const AddScreen = () => {
   return (
     <View className="flex-1 justify-center gap-4 bg-background p-6">
       <Button onPress={() => router.push('/log/urine')}>
@@ -15,4 +15,6 @@ export default function AddScreen() {
       </Button>
     </View>
   );
-}
+};
+
+export default AddScreen;

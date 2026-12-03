@@ -5,12 +5,12 @@ import { View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 
-export default function SignInScreen() {
+const SignInScreen = () => {
   const { startHostedAuth } = useHostedAuth();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
-  async function signIn() {
+  const signIn = async () => {
     setBusy(true);
     setMessage('');
     try {
@@ -22,7 +22,7 @@ export default function SignInScreen() {
     } finally {
       setBusy(false);
     }
-  }
+  };
 
   return (
     <View className="flex-1 justify-center gap-4 bg-background p-6">
@@ -34,4 +34,6 @@ export default function SignInScreen() {
       {message ? <Text className="text-destructive">{message}</Text> : null}
     </View>
   );
-}
+};
+
+export default SignInScreen;

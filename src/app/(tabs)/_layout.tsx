@@ -1,13 +1,14 @@
 import { Tabs } from 'expo-router';
 import { House, Plus, User } from 'lucide-react-native';
 
-export default function TabsLayout() {
+const TabsLayout = () => {
   return (
     <Tabs>
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
+          headerTitle: 'Dayline',
           tabBarIcon: ({ color, size }) => <House color={color} size={size} />,
         }}
       />
@@ -27,4 +28,6 @@ export default function TabsLayout() {
       />
     </Tabs>
   );
-}
+};
+
+export default TabsLayout;

@@ -1,39 +1,17 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { getUrineLogs, type UrineLog } from '@/lib/urine-api';
+import { useUrineLogs } from '@/hooks/use-urine-logs';
 
-export default function HomeScreen() {
-  const [logs, setLogs] = useState<UrineLog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+const HomeScreen = () => {
+  const { data, error, isPending, isRefetching, refetch } = useUrineLogs();
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      setLogs(await getUrineLogs());
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not load logs.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useFocusEffect(
-    useCallback(() => {
-      void load();
-    }, [load]),
-  );
-
-  if (error) {
+  if (error && !data) {
     return (
       <View className="flex-1 items-center justify-center gap-4 bg-background p-6">
-        <Text>{error}</Text>
-        <Button onPress={load}>
+        <Text>{error.message}</Text>
+        <Button onPress={() => refetch()}>
           <Text>Try again</Text>
         </Button>
       </View>
@@ -42,15 +20,20 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-background">
+      {error ? (
+        <Text className="p-4 text-destructive">Could not refresh logs.</Text>
+      ) : null}
       <FlatList
-        data={logs}
+        data={data ?? []}
         numColumns={2}
         keyExtractor={(_, index) => String(index)}
         contentContainerStyle={{ padding: 8 }}
-        refreshing={loading}
-        onRefresh={load}
+        refreshing={isRefetching}
+        onRefresh={() => refetch()}
         ListEmptyComponent={
-          <Text className="p-6 text-center">{loading ? 'Loading...' : 'No logs yet'}</Text>
+          <Text className="p-6 text-center">
+            {isPending ? 'Loading...' : 'No logs yet'}
+          </Text>
         }
         renderItem={({ item }) => (
           <View className="w-1/2 p-2">
@@ -67,4 +50,6 @@ export default function HomeScreen() {
       />
     </View>
   );
-}
+};
+
+export default HomeScreen;
