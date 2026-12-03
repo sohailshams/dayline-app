@@ -4,8 +4,6 @@ import { ClerkProvider, useAuth } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { PortalHost } from '@rn-primitives/portal';
 import { Stack, ThemeProvider } from 'expo-router';
-import { useEffect } from 'react';
-import { Platform } from 'react-native';
 
 import { NAV_THEME } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -41,13 +39,6 @@ function Screens() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-
-  // Tailwind's dark styles on web need a `dark` class on the page.
-  useEffect(() => {
-    if (Platform.OS === 'web') {
-      document.documentElement.classList.toggle('dark', colorScheme === 'dark');
-    }
-  }, [colorScheme]);
 
   return (
     <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
