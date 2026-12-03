@@ -1,0 +1,18 @@
+import { router } from 'expo-router';
+import { View } from 'react-native';
+
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+
+export default function AddScreen() {
+  return (
+    <View className="flex-1 justify-center gap-4 bg-background p-6">
+      <Button onPress={() => router.push('/log/urine')}>
+        <Text>Add urine log</Text>
+      </Button>
+      <Button onPress={() => router.push('/log/stool')}>
+        <Text>Add stool log</Text>
+      </Button>
+    </View>
+  );
+}
