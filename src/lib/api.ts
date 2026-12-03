@@ -7,6 +7,12 @@ export type UrineLog = {
   notes: string | null;
 };
 
+export type NewUrineLog = UrineLog & {
+  color: string;
+  difficulty: string;
+  painLevel: string;
+};
+
 const daylineApi = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,
   timeout: 10000,
@@ -25,5 +31,10 @@ daylineApi.interceptors.request.use(async (config) => {
 
 export const getUrineLogs = async (): Promise<UrineLog[]> => {
   const response = await daylineApi.get<UrineLog[]>('/api/Urine');
+  return response.data;
+};
+
+export const addUrineLog = async (log: NewUrineLog): Promise<UrineLog> => {
+  const response = await daylineApi.post<UrineLog>('/api/Urine', log);
   return response.data;
 };
