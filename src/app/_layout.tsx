@@ -25,7 +25,7 @@ const Screens = () => {
       <Stack.Protected guard={!!isSignedIn}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen
-          name="log/urine"
+          name="log/urine/new"
           options={{ headerShown: true, title: 'Urine log' }}
         />
         <Stack.Screen

@@ -7,7 +7,7 @@ import { Text } from '@/components/ui/text';
 const AddScreen = () => {
   return (
     <View className="flex-1 justify-center gap-4 bg-background p-6">
-      <Button onPress={() => router.push('/log/urine')}>
+      <Button onPress={() => router.push('/log/urine/new')}>
         <Text>Add urine log</Text>
       </Button>
       <Button onPress={() => router.push('/log/stool')}>

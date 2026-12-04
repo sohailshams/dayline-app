@@ -1,5 +1,7 @@
+import * as Table from '@rn-primitives/table';
 import { FlatList, View } from 'react-native';
 
+import UrineCard from '@/components/UrineCard';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useUrineLogs } from '@/hooks/use-urine-logs';
@@ -23,31 +25,35 @@ const HomeScreen = () => {
       {error ? (
         <Text className="p-4 text-destructive">Could not refresh logs.</Text>
       ) : null}
-      <FlatList
-        data={data ?? []}
-        numColumns={2}
-        keyExtractor={(_, index) => String(index)}
-        contentContainerStyle={{ padding: 8 }}
-        refreshing={isRefetching}
-        onRefresh={() => refetch()}
-        ListEmptyComponent={
-          <Text className="p-6 text-center">
-            {isPending ? 'Loading...' : 'No logs yet'}
-          </Text>
-        }
-        renderItem={({ item }) => (
-          <View className="w-1/2 p-2">
-            <View className="gap-1 rounded-lg border border-border bg-card p-4">
-              <Text className="font-semibold">Urine</Text>
-              <Text>{new Date(item.occurredAt).toLocaleString()}</Text>
-              {typeof item.bloodVisible === 'boolean' ? (
-                <Text>Blood seen: {item.bloodVisible ? 'Yes' : 'No'}</Text>
-              ) : null}
-              {item.notes ? <Text numberOfLines={2}>{item.notes}</Text> : null}
-            </View>
-          </View>
-        )}
-      />
+      <Table.Root className="m-4 flex-1 overflow-hidden rounded-lg border border-border">
+        <FlatList
+          data={data ?? []}
+          keyExtractor={(item) => item.id}
+          refreshing={isRefetching}
+          onRefresh={() => refetch()}
+          ListHeaderComponent={
+            <Table.Header>
+              <Table.Row className="flex-row border-b border-border bg-muted p-2">
+                <Table.Head className="flex-[2]">
+                  <Text className="text-sm font-semibold">Date</Text>
+                </Table.Head>
+                <Table.Head className="flex-1">
+                  <Text className="text-sm font-semibold">Color</Text>
+                </Table.Head>
+                <Table.Head className="flex-1">
+                  <Text className="text-sm font-semibold">Difficulty</Text>
+                </Table.Head>
+              </Table.Row>
+            </Table.Header>
+          }
+          ListEmptyComponent={
+            <Text className="p-6 text-center">
+              {isPending ? 'Loading...' : 'No logs yet'}
+            </Text>
+          }
+          renderItem={({ item }) => <UrineCard {...item} />}
+        />
+      </Table.Root>
     </View>
   );
 };

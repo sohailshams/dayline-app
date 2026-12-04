@@ -1,17 +1,18 @@
+import { NewUrineLog, UrineLog } from '@/Types/Types';
 import { getClerkInstance } from '@clerk/expo';
 import axios from 'axios';
 
-export type UrineLog = {
-  occurredAt: string;
-  bloodVisible: boolean | null;
-  notes: string | null;
-};
+// export type UrineLog = {
+//   occurredAt: string;
+//   bloodVisible: boolean | null;
+//   notes: string | null;
+// };
 
-export type NewUrineLog = UrineLog & {
-  color: string;
-  difficulty: string;
-  painLevel: string;
-};
+// export type NewUrineLog = UrineLog & {
+//   color: string;
+//   difficulty: string;
+//   painLevel: string;
+// };
 
 const daylineApi = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,

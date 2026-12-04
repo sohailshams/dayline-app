@@ -1,9 +1,8 @@
 import DateTimePicker from '@expo/ui/community/datetime-picker';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
-import { Controller, Resolver, useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as zod from 'zod';
@@ -20,7 +19,6 @@ import {
 } from '@/components/ui/select';
 import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
-import { useAddUrineLog } from '@/hooks/use-add-urine-log';
 
 const urineColors = [
   'Normal',
@@ -57,31 +55,37 @@ const schema = zod.object({
   notes: zod.string().max(1000, 'Use 1000 characters or fewer').nullable(),
 });
 
-type FormFields = zod.infer<typeof schema>;
+export type UrineLogFormValues = zod.infer<typeof schema>;
 
-const UrineLogScreen = () => {
+type UrineLogFormProps = {
+  defaultValues?: Partial<UrineLogFormValues>;
+  submitLabel?: string;
+  isSaving?: boolean;
+  hasSaveError?: boolean;
+  onSubmit: (data: UrineLogFormValues) => void;
+};
+
+const UrineLogForm = ({
+  defaultValues,
+  submitLabel = 'Save',
+  isSaving = false,
+  hasSaveError = false,
+  onSubmit,
+}: UrineLogFormProps) => {
   const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
-  const addLog = useAddUrineLog();
   const [picker, setPicker] = useState<'date' | 'time' | null>(null);
-  const resolver = zodResolver(schema) as Resolver<FormFields>;
 
-  const addUrineLogForm = useForm<FormFields>({
+  const urineLogForm = useForm<UrineLogFormValues>({
     defaultValues: {
       occurredAt: new Date().toISOString(),
-      color: undefined,
-      difficulty: undefined,
-      painLevel: undefined,
       bloodVisible: null,
       notes: null,
+      ...defaultValues,
     },
-    resolver,
+    resolver: zodResolver(schema),
     mode: 'onChange',
   });
-
-  const onSubmit = (data: FormFields) => {
-    addLog.mutate(data, { onSuccess: () => router.dismissTo('/') });
-  };
 
   return (
     <KeyboardAvoidingView
@@ -99,7 +103,7 @@ const UrineLogScreen = () => {
         keyboardShouldPersistTaps="handled"
       >
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="occurredAt"
           render={({ field, fieldState }) => (
             <View className="gap-2">
@@ -134,7 +138,7 @@ const UrineLogScreen = () => {
         />
 
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="color"
           render={({ field, fieldState }) => (
             <View className="gap-2">
@@ -168,7 +172,7 @@ const UrineLogScreen = () => {
         />
 
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="difficulty"
           render={({ field, fieldState }) => (
             <View className="gap-2">
@@ -198,7 +202,7 @@ const UrineLogScreen = () => {
         />
 
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="painLevel"
           render={({ field, fieldState }) => (
             <View className="gap-2">
@@ -228,7 +232,7 @@ const UrineLogScreen = () => {
         />
 
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="bloodVisible"
           render={({ field }) => (
             <View className="gap-2">
@@ -260,7 +264,7 @@ const UrineLogScreen = () => {
         />
 
         <Controller
-          control={addUrineLogForm.control}
+          control={urineLogForm.control}
           name="notes"
           render={({ field, fieldState }) => (
             <View className="gap-2">
@@ -283,21 +287,21 @@ const UrineLogScreen = () => {
           )}
         />
 
-        {addLog.isError ? (
+        {hasSaveError ? (
           <Text className="text-destructive">
             Could not save your log. Please try again.
           </Text>
         ) : null}
 
         <Button
-          disabled={addLog.isPending}
-          onPress={() => addUrineLogForm.handleSubmit(onSubmit)()}
+          disabled={isSaving}
+          onPress={() => urineLogForm.handleSubmit(onSubmit)()}
         >
-          <Text>{addLog.isPending ? 'Saving...' : 'Save'}</Text>
+          <Text>{isSaving ? 'Saving...' : submitLabel}</Text>
         </Button>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 };
 
-export default UrineLogScreen;
+export default UrineLogForm;
