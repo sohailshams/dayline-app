@@ -40,6 +40,14 @@ export const addUrineLog = async (log: NewUrineLog): Promise<UrineLog> => {
   return response.data;
 };
 
+export const updateUrineLog = async (
+  id: string,
+  log: NewUrineLog,
+): Promise<UrineLog> => {
+  const response = await daylineApi.put<UrineLog>(`/api/Urine/${id}`, log);
+  return response.data;
+};
+
 export const getUrineLog = async (id: string): Promise<UrineLog> => {
   const response = await daylineApi.get<UrineLog>(`/api/Urine/${id}`);
   return response.data;
