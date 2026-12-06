@@ -2,6 +2,7 @@ import * as Table from '@rn-primitives/table';
 
 import { Text } from '@/components/ui/text';
 import { UrineLog } from '@/Types/Types';
+import { router } from 'expo-router';
 
 // Shows the date and time without seconds, such as "4 Dec 2026, 09:30"
 const formatDateTime = (value: string) =>
@@ -15,7 +16,10 @@ const formatDateTime = (value: string) =>
 
 const UrineCard = (urineLog: UrineLog) => {
   return (
-    <Table.Row className="flex-row border-b border-border p-2">
+    <Table.Row
+      className="flex-row border-b border-border p-2"
+      onPress={() => router.push(`/log/urine/${urineLog.id}`)}
+    >
       <Table.Cell className="flex-[2]">
         <Text className="text-sm">{formatDateTime(urineLog.occurredAt)}</Text>
       </Table.Cell>

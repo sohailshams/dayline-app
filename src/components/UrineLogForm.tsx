@@ -59,6 +59,7 @@ export type UrineLogFormValues = zod.infer<typeof schema>;
 
 type UrineLogFormProps = {
   defaultValues?: Partial<UrineLogFormValues>;
+  readOnly?: boolean;
   submitLabel?: string;
   isSaving?: boolean;
   hasSaveError?: boolean;
@@ -68,6 +69,7 @@ type UrineLogFormProps = {
 const UrineLogForm = ({
   defaultValues,
   submitLabel = 'Save',
+  readOnly = false,
   isSaving = false,
   hasSaveError = false,
   onSubmit,
@@ -109,7 +111,12 @@ const UrineLogForm = ({
             <View className="gap-2">
               <Text>Date and time</Text>
 
-              <Button variant="outline" onPress={() => setPicker('date')}>
+              <Button
+                variant="outline"
+                disabled={readOnly}
+                className={readOnly ? 'opacity-100' : undefined}
+                onPress={() => setPicker('date')}
+              >
                 <Text>{new Date(field.value).toLocaleString()}</Text>
               </Button>
 
@@ -151,8 +158,12 @@ const UrineLogForm = ({
                     : undefined
                 }
                 onValueChange={(option) => field.onChange(option?.value)}
+                disabled={readOnly}
               >
-                <SelectTrigger>
+                <SelectTrigger
+                  disabled={readOnly}
+                  className={readOnly ? 'opacity-100' : undefined}
+                >
                   <SelectValue placeholder="Choose a color" />
                 </SelectTrigger>
                 <SelectContent>
@@ -181,11 +192,16 @@ const UrineLogForm = ({
               <RadioGroup
                 value={field.value ?? ''}
                 onValueChange={field.onChange}
+                disabled={readOnly}
               >
                 {severities.map((severity) => (
                   <View key={severity} className="flex-row items-center gap-3">
                     <RadioGroupItem value={severity} aria-label={severity} />
-                    <Label onPress={() => field.onChange(severity)}>
+                    <Label
+                      onPress={
+                        readOnly ? undefined : () => field.onChange(severity)
+                      }
+                    >
                       {severity}
                     </Label>
                   </View>
@@ -211,11 +227,16 @@ const UrineLogForm = ({
               <RadioGroup
                 value={field.value ?? ''}
                 onValueChange={field.onChange}
+                disabled={readOnly}
               >
                 {severities.map((severity) => (
                   <View key={severity} className="flex-row items-center gap-3">
                     <RadioGroupItem value={severity} aria-label={severity} />
-                    <Label onPress={() => field.onChange(severity)}>
+                    <Label
+                      onPress={
+                        readOnly ? undefined : () => field.onChange(severity)
+                      }
+                    >
                       {severity}
                     </Label>
                   </View>
@@ -243,6 +264,7 @@ const UrineLogForm = ({
                 onValueChange={(value) =>
                   field.onChange(value === 'null' ? null : value === 'true')
                 }
+                disabled={readOnly}
               >
                 {bloodOptions.map((option) => (
                   <View
@@ -253,7 +275,13 @@ const UrineLogForm = ({
                       value={String(option.value)}
                       aria-label={option.label}
                     />
-                    <Label onPress={() => field.onChange(option.value)}>
+                    <Label
+                      onPress={
+                        readOnly
+                          ? undefined
+                          : () => field.onChange(option.value)
+                      }
+                    >
                       {option.label}
                     </Label>
                   </View>
@@ -272,10 +300,12 @@ const UrineLogForm = ({
 
               <Textarea
                 aria-label="Notes"
+                className={readOnly ? 'opacity-100' : undefined}
                 placeholder="Add notes (optional)"
                 value={field.value ?? ''}
                 onChangeText={(text) => field.onChange(text || null)}
                 onBlur={field.onBlur}
+                editable={!readOnly}
               />
 
               {fieldState.error ? (
@@ -287,18 +317,22 @@ const UrineLogForm = ({
           )}
         />
 
-        {hasSaveError ? (
-          <Text className="text-destructive">
-            Could not save your log. Please try again.
-          </Text>
-        ) : null}
+        {readOnly ? null : (
+          <>
+            {hasSaveError ? (
+              <Text className="text-destructive">
+                Could not save your log. Please try again.
+              </Text>
+            ) : null}
 
-        <Button
-          disabled={isSaving}
-          onPress={() => urineLogForm.handleSubmit(onSubmit)()}
-        >
-          <Text>{isSaving ? 'Saving...' : submitLabel}</Text>
-        </Button>
+            <Button
+              disabled={isSaving}
+              onPress={() => urineLogForm.handleSubmit(onSubmit)()}
+            >
+              <Text>{isSaving ? 'Saving...' : submitLabel}</Text>
+            </Button>
+          </>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );

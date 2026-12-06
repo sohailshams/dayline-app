@@ -39,3 +39,8 @@ export const addUrineLog = async (log: NewUrineLog): Promise<UrineLog> => {
   const response = await daylineApi.post<UrineLog>('/api/Urine', log);
   return response.data;
 };
+
+export const getUrineLog = async (id: string): Promise<UrineLog> => {
+  const response = await daylineApi.get<UrineLog>(`/api/Urine/${id}`);
+  return response.data;
+};
