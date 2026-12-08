@@ -10,7 +10,7 @@ const AddScreen = () => {
       <Button onPress={() => router.push('/log/urine/new')}>
         <Text>Add urine log</Text>
       </Button>
-      <Button onPress={() => router.push('/log/stool')}>
+      <Button onPress={() => router.push('/log/stoolLog/CreateStoolLog')}>
         <Text>Add stool log</Text>
       </Button>
     </View>

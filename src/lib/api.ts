@@ -1,4 +1,4 @@
-import { NewUrineLog, UrineLog } from '@/Types/Types';
+import { NewStoolLog, NewUrineLog, StoolLog, UrineLog } from '@/Types/Types';
 import { getClerkInstance } from '@clerk/expo';
 import axios from 'axios';
 
@@ -31,12 +31,12 @@ daylineApi.interceptors.request.use(async (config) => {
 });
 
 export const getUrineLogs = async (): Promise<UrineLog[]> => {
-  const response = await daylineApi.get<UrineLog[]>('/api/Urine');
+  const response = await daylineApi.get<UrineLog[]>('/api/UrineLog');
   return response.data;
 };
 
 export const addUrineLog = async (log: NewUrineLog): Promise<UrineLog> => {
-  const response = await daylineApi.post<UrineLog>('/api/Urine', log);
+  const response = await daylineApi.post<UrineLog>('/api/UrineLog', log);
   return response.data;
 };
 
@@ -44,11 +44,16 @@ export const updateUrineLog = async (
   id: string,
   log: NewUrineLog,
 ): Promise<UrineLog> => {
-  const response = await daylineApi.put<UrineLog>(`/api/Urine/${id}`, log);
+  const response = await daylineApi.put<UrineLog>(`/api/UrineLog/${id}`, log);
   return response.data;
 };
 
 export const getUrineLog = async (id: string): Promise<UrineLog> => {
-  const response = await daylineApi.get<UrineLog>(`/api/Urine/${id}`);
+  const response = await daylineApi.get<UrineLog>(`/api/UrineLog/${id}`);
+  return response.data;
+};
+
+export const addStoolLog = async (log: NewStoolLog): Promise<StoolLog> => {
+  const response = await daylineApi.post<StoolLog>('/api/StoolLog', log);
   return response.data;
 };

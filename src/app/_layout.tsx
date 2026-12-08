@@ -33,7 +33,7 @@ const Screens = () => {
           options={{ headerShown: true, title: 'Urine log' }}
         />
         <Stack.Screen
-          name="log/stool"
+          name="log/stoolLog/CreateStoolLog"
           options={{ headerShown: true, title: 'Stool log' }}
         />
       </Stack.Protected>
