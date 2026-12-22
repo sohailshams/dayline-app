@@ -1,14 +1,14 @@
 import { useAuth } from '@clerk/expo';
 import { useQuery } from '@tanstack/react-query';
 
-import { getUrineLogs } from '@/lib/api';
+import { getTimelineLogs } from '@/lib/api';
 
-export const useUrineLogs = () => {
+export const useTimelineLogs = () => {
   const { userId } = useAuth();
 
   return useQuery({
-    queryKey: ['urine-logs', userId],
-    queryFn: getUrineLogs,
+    queryKey: ['timeline-logs', userId],
+    queryFn: getTimelineLogs,
     enabled: !!userId,
   });
 };

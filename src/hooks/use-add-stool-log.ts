@@ -8,7 +8,8 @@ export const useAddStoolLog = () => {
   return useMutation({
     mutationFn: addStoolLog,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['stool-logs'] });
+      // Makes Home load the logs again
+      void queryClient.invalidateQueries({ queryKey: ['timeline-logs'] });
     },
   });
 };

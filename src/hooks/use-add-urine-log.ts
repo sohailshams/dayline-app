@@ -9,7 +9,7 @@ export const useAddUrineLog = () => {
     mutationFn: addUrineLog,
     onSuccess: () => {
       // Makes Home load the logs again
-      void queryClient.invalidateQueries({ queryKey: ['urine-logs'] });
+      void queryClient.invalidateQueries({ queryKey: ['timeline-logs'] });
     },
   });
 };

@@ -1,4 +1,10 @@
-import { NewStoolLog, NewUrineLog, StoolLog, UrineLog } from '@/Types/Types';
+import {
+  NewStoolLog,
+  NewUrineLog,
+  StoolLog,
+  TimelineLog,
+  UrineLog,
+} from '@/Types/Types';
 import { getClerkInstance } from '@clerk/expo';
 import axios from 'axios';
 
@@ -30,8 +36,8 @@ daylineApi.interceptors.request.use(async (config) => {
   return config;
 });
 
-export const getUrineLogs = async (): Promise<UrineLog[]> => {
-  const response = await daylineApi.get<UrineLog[]>('/api/UrineLog');
+export const getTimelineLogs = async (): Promise<TimelineLog[]> => {
+  const response = await daylineApi.get<TimelineLog[]>('/api/Timeline');
   return response.data;
 };
 

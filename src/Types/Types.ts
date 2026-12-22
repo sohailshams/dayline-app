@@ -36,3 +36,18 @@ export type StoolLog = {
 };
 
 export type NewStoolLog = Omit<StoolLog, 'id' | 'userId'>;
+
+// One urine or stool log in the home page timeline
+export type TimelineLog = {
+  type: 'urine' | 'stool';
+  id: string;
+  occurredAt: string;
+  difficulty: string;
+  painLevel: string;
+  bloodVisible: boolean | null;
+  notes: string | null;
+  // Urine logs only; null for stool
+  color: string | null;
+  // Stool logs only; null for urine
+  bristolStoolChartType: BristolStoolType | null;
+};

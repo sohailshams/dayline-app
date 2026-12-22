@@ -1,13 +1,13 @@
 import * as Table from '@rn-primitives/table';
 import { FlatList, View } from 'react-native';
 
-import UrineCard from '@/components/UrineCard';
+import TimelineRow from '@/components/TimelineRow';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { useUrineLogs } from '@/hooks/use-urine-logs';
+import { useTimelineLogs } from '@/hooks/use-timeline-logs';
 
 const HomeScreen = () => {
-  const { data, error, isPending, isRefetching, refetch } = useUrineLogs();
+  const { data, error, isPending, isRefetching, refetch } = useTimelineLogs();
 
   if (error && !data) {
     return (
@@ -38,7 +38,7 @@ const HomeScreen = () => {
                   <Text className="text-sm font-semibold">Date</Text>
                 </Table.Head>
                 <Table.Head className="flex-1">
-                  <Text className="text-sm font-semibold">Color</Text>
+                  <Text className="text-sm font-semibold">Type</Text>
                 </Table.Head>
                 <Table.Head className="flex-1">
                   <Text className="text-sm font-semibold">Difficulty</Text>
@@ -51,7 +51,7 @@ const HomeScreen = () => {
               {isPending ? 'Loading...' : 'No logs yet'}
             </Text>
           }
-          renderItem={({ item }) => <UrineCard {...item} />}
+          renderItem={({ item }) => <TimelineRow {...item} />}
         />
       </Table.Root>
     </View>

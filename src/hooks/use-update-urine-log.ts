@@ -19,7 +19,7 @@ export const useUpdateUrineLog = () => {
       // Shows the saved log on the detail screen straight away
       queryClient.setQueryData(['urine-log', id], updatedLog);
       // Makes Home load the logs again
-      void queryClient.invalidateQueries({ queryKey: ['urine-logs'] });
+      void queryClient.invalidateQueries({ queryKey: ['timeline-logs'] });
     },
   });
 };
