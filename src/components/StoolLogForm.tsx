@@ -1,5 +1,6 @@
 import DateTimePicker from '@expo/ui/community/datetime-picker';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { format, parseISO } from 'date-fns';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -19,9 +20,7 @@ import {
 } from '@/components/ui/select';
 import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
-import { bristolStoolTypes } from '@/Types/Types';
-
-const severities = ['None', 'Mild', 'Moderate', 'Severe'] as const;
+import { bristolStoolTypes, severities } from '@/Types/Types';
 
 const bloodOptions = [
   { label: 'Yes', value: true },
@@ -111,7 +110,9 @@ const StoolLogForm = ({
                 className={readOnly ? 'opacity-100' : undefined}
                 onPress={() => setPicker('date')}
               >
-                <Text>{new Date(field.value).toLocaleString()}</Text>
+                <Text>
+                  {format(parseISO(field.value), 'd MMM yyyy, HH:mm')}
+                </Text>
               </Button>
 
               {picker ? (

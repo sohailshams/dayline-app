@@ -5,6 +5,7 @@ import {
   TimelineLog,
   UrineLog,
 } from '@/Types/Types';
+import { ApiRange } from '@/lib/timeline-filters';
 import { getClerkInstance } from '@clerk/expo';
 import axios from 'axios';
 
@@ -24,8 +25,12 @@ daylineApi.interceptors.request.use(async (config) => {
   return config;
 });
 
-export const getTimelineLogs = async (): Promise<TimelineLog[]> => {
-  const response = await daylineApi.get<TimelineLog[]>('/api/Timeline');
+export const getTimelineLogs = async (
+  range: ApiRange,
+): Promise<TimelineLog[]> => {
+  const response = await daylineApi.get<TimelineLog[]>('/api/Timeline', {
+    params: range,
+  });
   return response.data;
 };
 

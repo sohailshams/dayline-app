@@ -1,5 +1,6 @@
 import DateTimePicker from '@expo/ui/community/datetime-picker';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { format, parseISO } from 'date-fns';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -19,21 +20,7 @@ import {
 } from '@/components/ui/select';
 import { Text } from '@/components/ui/text';
 import { Textarea } from '@/components/ui/textarea';
-
-const urineColors = [
-  'Normal',
-  'Pale Yellow',
-  'Yellow',
-  'Dark Yellow',
-  'Amber',
-  'Orange',
-  'Brown',
-  'Red',
-  'Pink',
-  'Cloudy',
-] as const;
-
-const severities = ['None', 'Mild', 'Moderate', 'Severe'] as const;
+import { severities, urineColors } from '@/Types/Types';
 
 const bloodOptions = [
   { label: 'Yes', value: true },
@@ -117,7 +104,9 @@ const UrineLogForm = ({
                 className={readOnly ? 'opacity-100' : undefined}
                 onPress={() => setPicker('date')}
               >
-                <Text>{new Date(field.value).toLocaleString()}</Text>
+                <Text>
+                  {format(parseISO(field.value), 'd MMM yyyy, HH:mm')}
+                </Text>
               </Button>
 
               {picker ? (

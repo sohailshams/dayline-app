@@ -1,3 +1,20 @@
+// Names match the backend UrineColor enum
+export const urineColors = [
+  'Normal',
+  'Pale Yellow',
+  'Yellow',
+  'Dark Yellow',
+  'Amber',
+  'Orange',
+  'Brown',
+  'Red',
+  'Pink',
+  'Cloudy',
+] as const;
+
+// Names match the backend Severity enum (difficulty and pain level)
+export const severities = ['None', 'Mild', 'Moderate', 'Severe'] as const;
+
 export type UrineLog = {
   id: string;
   userId: string;

@@ -1,13 +1,40 @@
 import * as Table from '@rn-primitives/table';
+import { useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
+import TimelineFiltersBar from '@/components/TimelineFiltersBar';
 import TimelineRow from '@/components/TimelineRow';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useTimelineLogs } from '@/hooks/use-timeline-logs';
+import {
+  applyTimelineFilters,
+  defaultTimelineFilters,
+  isFilterSelected,
+} from '@/lib/timeline-filters';
 
 const HomeScreen = () => {
-  const { data, error, isPending, isRefetching, refetch } = useTimelineLogs();
+  const [filters, setFilters] = useState(defaultTimelineFilters);
+  const { data, error, isPending, isRefetching, refetch } = useTimelineLogs(
+    filters.from,
+    filters.to,
+  );
+  const logs = useMemo(
+    () => applyTimelineFilters(data ?? [], filters),
+    [data, filters],
+  );
+  const rangeHasLogs = (data?.length ?? 0) > 0;
+  // Only read in the empty message, so the filters hid every log
+  const noFilterMatches = rangeHasLogs && isFilterSelected(filters);
+
+  // Only the first load: later date changes keep the old rows while loading
+  if (isPending) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
 
   if (error && !data) {
     return (
@@ -22,12 +49,15 @@ const HomeScreen = () => {
 
   return (
     <View className="flex-1 bg-background">
+      <TimelineFiltersBar filters={filters} onChange={setFilters} />
       {error ? (
-        <Text className="p-4 text-destructive">Could not refresh logs.</Text>
+        <Text className="px-4 pt-4 text-destructive">
+          Could not refresh logs.
+        </Text>
       ) : null}
       <Table.Root className="m-4 flex-1 overflow-hidden rounded-lg border border-border">
         <FlatList
-          data={data ?? []}
+          data={logs}
           keyExtractor={(item) => item.id}
           refreshing={isRefetching}
           onRefresh={() => refetch()}
@@ -47,9 +77,27 @@ const HomeScreen = () => {
             </Table.Header>
           }
           ListEmptyComponent={
-            <Text className="p-6 text-center">
-              {isPending ? 'Loading...' : 'No logs yet'}
-            </Text>
+            <View className="items-center gap-4 p-6">
+              <Text className="text-center">
+                {noFilterMatches
+                  ? 'No logs match these filters'
+                  : 'No logs in this date range'}
+              </Text>
+              {noFilterMatches ? (
+                <Button
+                  variant="outline"
+                  onPress={() =>
+                    setFilters({
+                      ...defaultTimelineFilters,
+                      from: filters.from,
+                      to: filters.to,
+                    })
+                  }
+                >
+                  <Text>Clear filters</Text>
+                </Button>
+              ) : null}
+            </View>
           }
           renderItem={({ item }) => <TimelineRow {...item} />}
         />
