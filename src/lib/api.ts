@@ -51,3 +51,16 @@ export const addStoolLog = async (log: NewStoolLog): Promise<StoolLog> => {
   const response = await daylineApi.post<StoolLog>('/api/StoolLog', log);
   return response.data;
 };
+
+export const getStoolLog = async (id: string): Promise<StoolLog> => {
+  const response = await daylineApi.get<StoolLog>(`/api/StoolLog/${id}`);
+  return response.data;
+};
+
+export const updateStoolLog = async (
+  id: string,
+  log: NewStoolLog,
+): Promise<StoolLog> => {
+  const response = await daylineApi.put<StoolLog>(`/api/StoolLog/${id}`, log);
+  return response.data;
+};

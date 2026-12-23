@@ -24,10 +24,13 @@ const TimelineRow = (log: TimelineLog) => {
   const onPress =
     log.type === 'urine'
       ? () => router.push(`/log/urine/${log.id}`)
-      : undefined;
+      : () => router.push(`/log/stoolLog/${log.id}`);
 
   return (
-    <Table.Row className="flex-row border-b border-border p-2" onPress={onPress}>
+    <Table.Row
+      className="flex-row border-b border-border p-2"
+      onPress={onPress}
+    >
       <Table.Cell className="flex-[2]">
         <Text className="text-sm">{formatDateTime(log.occurredAt)}</Text>
       </Table.Cell>

@@ -36,6 +36,10 @@ const Screens = () => {
           name="log/stoolLog/CreateStoolLog"
           options={{ headerShown: true, title: 'Stool log' }}
         />
+        <Stack.Screen
+          name="log/stoolLog/[id]"
+          options={{ headerShown: true, title: 'Stool log' }}
+        />
       </Stack.Protected>
       <Stack.Protected guard={!isSignedIn}>
         <Stack.Screen name="(auth)" />
